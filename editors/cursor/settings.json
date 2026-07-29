@@ -1,0 +1,59 @@
+{
+    "files.autoSaveDelay": 1,
+    "files.autoSave": "afterDelay",
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    "python.pythonPath": "./venv/bin/python",
+    "explorer.confirmDelete": false,
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.editorAssociations": {
+        "*.png": "imagePreview.previewEditor"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "stylelint.configFile": ".stylelinttrc.json",
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "explorer.confirmDragAndDrop": false,
+    "terminal.integrated.enableMultiLinePasteWarning": false,
+    "window.customTitleBarVisibility": "auto",
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "editor.largeFileOptimizations": false,
+    "redhat.telemetry.enabled": true,
+    "explorer.confirmPasteNative": false,
+    "liveServer.settings.donotVerifyTags": true,
+    "cursor.cpp.enablePartialAccepts": true,
+    "git.enableCommitSigning": true,
+    "kotlin.languageServer.enabled": false,
+    "kotlin.debugAdapter.enabled": false,
+    "git.autofetch": true,
+    "workbench.colorTheme": "Mermaid Dark",
+    "makefile.configureOnOpen": true,
+    "debug.onTaskErrors": "debugAnyway",
+    "pg.connections": [
+        {
+            "id": "94833449-bfa4-4d61-a05f-55cd6625253f",
+            "name": "Odoo Local",
+            "host": "localhost",
+            "port": 5432,
+            "user": "postgres",
+            "database": "postgres",
+            "ssl": false
+        }
+    ],
+    "window.autoDetectColorScheme": false,
+    "remote.SSH.remotePlatform": {
+        "192.168.100.88": "linux",
+        "CASHEA-MAC-HT0WWWJ23C.local": "macOS"
+    }
+}
