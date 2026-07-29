@@ -27,8 +27,18 @@ prompt ${DOTLY_THEME:-codely}
 source "$DOTLY_PATH/shell/zsh/bindings/dot.zsh"
 source "$DOTLY_PATH/shell/zsh/bindings/reverse_search.zsh"
 source "$DOTFILES_PATH/shell/zsh/key-bindings.zsh"
-export PATH="/usr/local/bin:$PATH"
-export PATH="/usr/local/bin:$PATH"
 
-export NVM_DIR="/home/weckerleben/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+
+# Android SDK
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/tools
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export JAVA_HOME=/opt/homebrew/Cellar/openjdk@17/17.0.15/libexec/openjdk.jdk/Contents/Home
+
+# PISA Addons aliases
+alias pisa="source '/Users/weckerleben/Documents/penguin/.venv/bin/activate' && cd '/Users/weckerleben/Documents/penguin/pisa-addons' && ./run.sh"
+alias pisa-debug="source '/Users/weckerleben/Documents/penguin/.venv/bin/activate' && cd '/Users/weckerleben/Documents/penguin/pisa-addons' && ./run.sh --debug"

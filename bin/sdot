@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-source "/home/weckerleben/.dotfiles/shell/bash/.bashrc"
+source "/Users/weckerleben/.dotfiles/shell/bash/.bashrc"
 
 ##? dot, but without environment variables
 ##?

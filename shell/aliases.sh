@@ -1,77 +1,82 @@
-# Enable aliases to be sudo’ed
-alias sudo='sudo '
+
 
 alias ..="cd .."
 alias ...="cd ../.."
-alias cls='clear'
 alias ll="ls -l"
 alias la="ls -la"
 alias ~="cd ~"
 alias dotfiles='cd $DOTFILES_PATH'
-alias e.='(/home/weckerleben/ProgramFiles/eclipse/eclipse &>/dev/null &) && exit'
-alias ir.='(/home/weckerleben/ProgramFiles/iReport/bin/ireport &>/dev/null &) && exit'
-alias f.='(/home/weckerleben/ProgramFiles/FileZilla/bin/filezilla &>/dev/null &) && exit'
-alias zzz='exit'
 
 # Git
 alias gaa="git add -A"
 alias gc='$DOTLY_PATH/bin/dot git commit'
 alias gca="git add --all && git commit --amend --no-edit"
-alias gco="git checkout"
-alias gd='$DOTLY_PATH/bin/dot git pretty-diff'
-alias gs="git status -sb"
+alias gco="git fetch --all -p && git checkout"
+#alias gd='$DOTLY_PATH/bin/dot git pretty-diff'
+alias gs="git fetch --all -p && git status -sb"
 alias gf="git fetch --all -p"
-alias gps="git push"
+alias gps="git push -u"
 alias gpsf="git push --force"
 alias gpl="git pull --rebase --autostash"
 alias gb="git branch"
 alias gl='$DOTLY_PATH/bin/dot git pretty-log'
-alias rama='git checkout'
-alias gr='git restore .'
-alias gac='gaa && git commit -m'
-alias gpsn='git push --set-upstream origin'
-alias merge='git merge'
-alias gaac="gaa && git reset ./model/data  && git commit -m"
+alias gm='git merge'
+gd() {
+    rm -f .diff
+
+    local paths=("$@")
+    [[ ${#paths[@]} -eq 0 ]] && paths=(.)
+    
+    echo "Write an Odoo style commit message for the following changes:" > .diff
+    echo "" >> .diff
+
+    git status -sb -- "${paths[@]}" >> .diff
+    echo "===============================" >> .diff
+
+    git add -N -- "${paths[@]}" >/dev/null 2>&1
+
+    git diff -- "${paths[@]}" >> .diff
+    echo "===============================" >> .diff
+    git diff --cached -- "${paths[@]}" >> .diff
+}
+alias gac='git add --all && git commit -m'
 
 # Utils
 alias k='kill -9'
-alias i.='(idea $PWD &>/dev/null &) && exit'
+alias i.='(idea $PWD &>/dev/null &)'
 alias c.='(code $PWD &>/dev/null &)'
 alias o.='open .'
 alias up='dot package update_all'
-alias edsh='vim /home/weckerleben/.dotfiles/shell/aliases.sh'
-alias star='tar -xzvf'
-alias p.='(/home/weckerleben/ProgramFiles/Postman/Postman &>/dev/null &) && exit'
-alias wf='ps -aux | grep wildfly'
-alias kwf='echo "Matando Wildfly..." && k $(pgrep -f wildfly)'
-alias myip='curl ifconfig.me'
+alias rmch='find . -name "*.pyc" -delete && find . -type d -name "__pycache__" -exec rm -r {} +'
 
-# SIGOR
-alias sigor='cd /home/weckerleben/Documents/repositorios/sigor'
-alias sigorweb='cd /home/weckerleben/Documents/repositorios/sigor35-web'
-alias reportes='cd /home/weckerleben/Documents/repositorios/sigor_jasper'
-alias vpnst='systemctl start openfortivpn'
-alias vpnss='systemctl status openfortivpn'
-alias vpnsp='systemctl stop openfortivpn'
-alias ws='cd /home/weckerleben/Documents/sigor-workspace'
-alias clwf='/home/weckerleben/clearWF.sh && zzz'
-alias CLWF='kwf && clwf'
-alias testjabba='ping jabba.sigor.gov.py'
-alias testwindu='ping windu.sigor.gov.py'
-alias dooku='ssh wildfly@dooku.sigor.gov.py'
-alias vader='ssh -oHostKeyAlgorithms=+ssh-dss root@192.168.80.252'
-alias jabba='ssh -oHostKeyAlgorithms=+ssh-dss root@192.168.80.236'
-alias hidra='ssh root@hidra.sigor.gov.py'
-alias windu='ssh root@windu.sigor.gov.py'
-alias sigorsql='vim /home/weckerleben/Documents/CambiosTEST/we_sigor_script.sql'
-alias cowapi='cd /home/weckerleben/Documents/repositorios/cow-mov'
-alias fundassa='/home/weckerleben/Documents/repositorios/api-sigor-fundassa'
-alias sitrap='/home/weckerleben/Documents/repositorios/api-sigor-sitrap'
-alias frigo='/home/weckerleben/Documents/repositorios/api-sigor-frigorifico'
-alias liams='/home/weckerleben/Documents/repositorios/api-sigor-liams'
-alias registros='/home/weckerleben/Documents/repositorios/registro'
+alias edsh='vim /Users/weckerleben/.dotfiles/shell/aliases.sh'
+alias runodoo='source /Users/weckerleben/Documents/penguin/odoo/venv/bin/activate && python3 /Users/weckerleben/Documents/penguin/odoo/odoo-bin --config=/Users/weckerleben/Documents/penguin/odoo.conf'
+alias run='clear && ./run.sh'
 
-# WE
-alias we.='ssh -p 22022 williamecker@192.99.18.106'
-alias dirbuster='source /opt/dirbuster/DirBuster-1.0-RC1.sh'
-alias changeBtn='gsettings set org.gnome.desktop.wm.preferences.button-layout '
+# Function for scaffolding Odoo modules
+nm() {
+    /Users/weckerleben/Documents/penguin/odoo/odoo-bin scaffold "$1" ./
+}
+
+alias gitwe='git config --global user.name "William Eckerleben" && git config --global user.email "wgre2000@gmail.com"'
+alias gitda='git config --global user.name "Diana Alvarenga" && git config --global user.email "dianaalvarenga1997@gmail.com"'
+
+updpass() {
+  local dbname="$1"
+  psql -U postgres -d "$dbname" -c "UPDATE res_users SET password = '\$pbkdf2-sha512\$600000\$B.BcCyEkJKT0PocQotR6jw\$/6MfB1OR3ZWyY3OOlVIHQxERs6TbZd9PS/bJ1q9r13xsloWxDL/5bMItZGJVOyQjTMItwEtd/iuntwMIxbsvww';"
+}
+
+getsess() {
+  local dbname="$1"
+  curl -i -s -X POST http://localhost:8069/web/session/authenticate \
+    -H "Content-Type: application/json" \
+    -d '{
+      "jsonrpc": "2.0",
+      "method": "call",
+      "params": {
+        "db": "'"$dbname"'",
+        "login": "dev@penguin.digital",
+        "password": "123"
+      }
+    }' | grep -i "Set-Cookie: session_id" | sed -E 's/Set-Cookie: session_id=([^;]+);.*/\1/i'
+}
